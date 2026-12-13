@@ -364,7 +364,8 @@
                 <div class="col-lg-6">
                     <article class="project-card">
                         <a href="{{ url_for('main.myfilmsay') }}" class="project-thumb-wrap">
-                            <img src="{{ url_for('static', filename='assets/img/movieReviewers/MovieReviewersRepresentative.png') }}"
+                            <img src="{{ url_for('static', filename='assets/img/MyFilmSay/myfilmsay_main.jpg') }}"
+                                 style="object-position: top center;"
                                  alt="MyFilmSay Django Platform" loading="lazy">
                         </a>
                         <div class="project-body">
@@ -396,9 +397,35 @@
                 <!-- Trener CKZ -->
                 <div class="col-lg-6">
                     <article class="project-card">
-                        <a href="https://krystian137.github.io/Pomoc-w-nauce-do-CKZ/" target="_blank" rel="noopener noreferrer" class="project-thumb-wrap">
-                            <img src="{{ url_for('static', filename='assets/img/analytics.png') }}"
-                                 alt="Trener CKZ Web Application" loading="lazy">
+                        <a href="https://krystian137.github.io/Pomoc-w-nauce-do-CKZ/" target="_blank" rel="noopener noreferrer" class="project-thumb-wrap text-decoration-none">
+                            <div class="project-mock-banner">
+                                <div class="mock-topbar">
+                                    <span class="mock-dots"><span></span><span></span><span></span></span>
+                                    <span>krystian137.github.io/Pomoc-w-nauce-do-CKZ</span>
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="badge bg-primary" style="font-size: 0.65rem;">LIVE SPA</span>
+                                        <span class="font-mono small" style="color: var(--accent-bright);">EC 561/2006 · CKZ</span>
+                                    </div>
+                                    <div class="fw-bold text-light" style="font-size: 1.05rem;">Trener CKZ — Interactive Exam Prep</div>
+                                    <div class="mock-bar-track"><div class="mock-bar-fill" style="width: 78%;"></div></div>
+                                </div>
+                                <div class="mock-kpi-row">
+                                    <div class="mock-kpi">
+                                        <div class="mock-kpi-val">React 19</div>
+                                        <div class="mock-kpi-lbl">TypeScript + Vite</div>
+                                    </div>
+                                    <div class="mock-kpi">
+                                        <div class="mock-kpi-val">EC 561</div>
+                                        <div class="mock-kpi-lbl">Schedule Validator</div>
+                                    </div>
+                                    <div class="mock-kpi">
+                                        <div class="mock-kpi-val">Mock Exam</div>
+                                        <div class="mock-kpi-lbl">Instant Feedback</div>
+                                    </div>
+                                </div>
+                            </div>
                         </a>
                         <div class="project-body">
                             <div class="project-category">{{ _('TypeScript · React 19 · Live App') }}</div>
@@ -428,9 +455,35 @@
                 <!-- Commercial + Practice -->
                 <div class="col-lg-6">
                     <article class="project-card">
-                        <a href="{{ url_for('main.other_projects') }}" class="project-thumb-wrap">
-                            <img src="{{ url_for('static', filename='assets/img/checklist.png') }}"
-                                 alt="Commercial and Technical Projects" loading="lazy">
+                        <a href="{{ url_for('main.other_projects') }}" class="project-thumb-wrap text-decoration-none">
+                            <div class="project-mock-banner">
+                                <div class="mock-topbar">
+                                    <span class="mock-dots"><span></span><span></span><span></span></span>
+                                    <span>https://costarizada.pl · production</span>
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <span class="badge bg-primary" style="font-size: 0.65rem;">COMMERCIAL</span>
+                                        <span class="font-mono small" style="color: var(--accent-bright);">Django · MySQL · SEO</span>
+                                    </div>
+                                    <div class="fw-bold text-light" style="font-size: 1.05rem;">costarizada.pl &amp; Python Automation Suite</div>
+                                    <div class="mock-bar-track"><div class="mock-bar-fill" style="width: 92%;"></div></div>
+                                </div>
+                                <div class="mock-kpi-row">
+                                    <div class="mock-kpi">
+                                        <div class="mock-kpi-val">Django</div>
+                                        <div class="mock-kpi-lbl">Production Deploy</div>
+                                    </div>
+                                    <div class="mock-kpi">
+                                        <div class="mock-kpi-val">MySQL</div>
+                                        <div class="mock-kpi-lbl">Relational Schema</div>
+                                    </div>
+                                    <div class="mock-kpi">
+                                        <div class="mock-kpi-val">9+ Tools</div>
+                                        <div class="mock-kpi-lbl">Scraping &amp; Bots</div>
+                                    </div>
+                                </div>
+                            </div>
                         </a>
                         <div class="project-body">
                             <div class="project-category">{{ _('Commercial Delivery & Engineering Practice') }}</div>
