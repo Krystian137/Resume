@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ current_lang }}">
+<html lang="{{ current_lang }}" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 
 <body>
     <!-- ─── NAVIGATION ─── -->
-    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
         <div class="container">
             <a class="navbar-brand" href="#main">
                 <span class="brand-monogram">KP</span>
@@ -102,7 +102,7 @@
 
                 <div class="col-lg-5">
                     <div class="hero-photo-frame">
-                        <img src="{{ url_for('static', filename='assets/img/avatar.png') }}"
+                        <img src="{{ url_for('static', filename='assets/img/avatar.jfif') }}"
                              alt="Krystian Puch"
                              class="hero-photo">
                         <div class="hero-floating-card">
@@ -110,7 +110,7 @@
                                 <i class="fas fa-graduation-cap"></i>
                             </div>
                             <div class="small">
-                                <div class="fw-bold text-dark">UWSB Merito · Business Intelligence</div>
+                                <div class="fw-bold text-light">UWSB Merito · Business Intelligence</div>
                                 <div class="text-muted" style="font-size: 0.78rem;">B.Eng. Computer Science (2022–2026)</div>
                             </div>
                         </div>
@@ -202,7 +202,7 @@
     </section>
 
     <!-- ─── EXPERIENCE ─── -->
-    <section id="experience" class="py-5 bg-white border-top border-bottom" style="border-color: var(--border-light) !important;">
+    <section id="experience" class="py-5 section-alt">
         <div class="container py-4">
             <div class="section-eyebrow">02 / {{ _('Career') }}</div>
             <h2 class="section-heading">{{ _('Work Experience') }}</h2>
@@ -266,7 +266,7 @@
                     <div class="resume-card h-100">
                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                             <span class="resume-period">2026 – {{ _('Present') }}</span>
-                            <span class="badge text-bg-light border">Business Intelligence</span>
+                            <span class="badge badge-subtle">Business Intelligence</span>
                         </div>
                         <h3 class="h5 fw-bold mt-2 mb-1">{{ _('UWSB Merito Wrocław') }}</h3>
                         <div class="text-primary fw-semibold small mb-2">{{ _('Economic & Data Analytics (Specialization: Business Intelligence)') }}</div>
@@ -280,7 +280,7 @@
                     <div class="resume-card h-100">
                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                             <span class="resume-period">2022 – 2026</span>
-                            <span class="badge text-bg-light border">B.Eng.</span>
+                            <span class="badge badge-subtle">B.Eng.</span>
                         </div>
                         <h3 class="h5 fw-bold mt-2 mb-1">{{ _('Wroclaw Business University of Applied Sciences') }}</h3>
                         <div class="text-primary fw-semibold small mb-2">{{ _('Bachelor of Engineering in Computer Science (Web Engineering)') }}</div>
@@ -307,7 +307,7 @@
                     <div class="resume-card h-100">
                         <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
                             <span class="resume-period">2017 – 2021</span>
-                            <span class="badge text-bg-light border">Udemy + IT School</span>
+                            <span class="badge badge-subtle">Udemy + IT School</span>
                         </div>
                         <h3 class="h5 fw-bold mt-2 mb-1">{{ _('Technical Secondary School No. 1 & Specializations') }}</h3>
                         <p class="text-muted small mb-0">
@@ -320,7 +320,7 @@
     </section>
 
     <!-- ─── FEATURED PROJECTS ─── -->
-    <section id="projects" class="py-5 bg-white border-top" style="border-color: var(--border-light) !important;">
+    <section id="projects" class="py-5 section-alt">
         <div class="container py-4">
             <div class="section-eyebrow">04 / {{ _('Portfolio') }}</div>
             <h2 class="section-heading">{{ _('Featured Projects') }}</h2>
