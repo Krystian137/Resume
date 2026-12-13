@@ -1,385 +1,506 @@
 <!doctype html>
-<html lang="{{ g.get('babel_locale', 'en') }}">
+<html lang="{{ current_lang }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Krystian Puch — Data &amp; Business Analyst | Portfolio</title>
+    <title>Krystian Puch — Business &amp; Data Analyst | Portfolio</title>
+    <meta name="description" content="Krystian Puch — Business & Data Analyst, Computer Science Engineer in Wrocław. SQL, Python (Pandas, NumPy), Tableau, Excel, ETL pipelines, Django & Flask.">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
           crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet"/>
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 </head>
 
-<body class="celeste">
-    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top" id="mainNav">
-        <div class="container px-4 px-lg-5">
-            <a class="navbar-brand fw-bold text-primary" href="#main">Krystian Puch</a>
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarResponsive"
-                aria-controls="navbarResponsive"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
+<body>
+    <!-- ─── NAVIGATION ─── -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#main">
+                <span class="brand-monogram">KP</span>
+                <span>Krystian Puch</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarResponsive" aria-controls="navbarResponsive"
+                    aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark px-3 fw-semibold" href="#resume">{{ _('Resume') }}</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark px-3 fw-semibold" href="#projects">{{ _('Projects') }}</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark px-3 fw-semibold" href="#contact">{{ _('Contact') }}</a>
-                    </li>
-                    <li class="nav-item d-flex align-items-center px-2">
-                        <a class="nav-link" href="{{ url_for('main.set_language', lang_code='en') }}">
-                            <img src="https://flagcdn.com/gb.svg" alt="English" width="24" height="18" class="rounded">
-                            English
-                        </a>
-                        <a class="nav-link" href="{{ url_for('main.set_language', lang_code='pl') }}">
-                            <img src="https://flagcdn.com/pl.svg" alt="Polski" width="24" height="18" class="rounded">
-                            Polski
-                        </a>
-                    </li>
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link" href="#skills">{{ _('Skills') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">{{ _('Experience') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">{{ _('Education') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">{{ _('Projects') }}</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">{{ _('Contact') }}</a></li>
                 </ul>
+
+                <div class="lang-switcher">
+                    <a href="{{ url_for('main.set_language', lang_code='en') }}"
+                       class="lang-pill {{ 'active' if current_lang == 'en' }}">
+                        <img src="https://flagcdn.com/gb.svg" alt="EN" width="16" height="12" class="rounded-1"> EN
+                    </a>
+                    <a href="{{ url_for('main.set_language', lang_code='pl') }}"
+                       class="lang-pill {{ 'active' if current_lang == 'pl' }}">
+                        <img src="https://flagcdn.com/pl.svg" alt="PL" width="16" height="12" class="rounded-1"> PL
+                    </a>
+                </div>
             </div>
         </div>
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     </nav>
 
-    <section id="main" class="container d-flex align-items-center" style="min-height: 100vh;">
-        <div class="row w-100 align-items-center">
-            <div class="col-md-6 text-center px-0">
-                <img src="{{ url_for('static', filename='assets/img/avatar.png') }}"
-                     alt="Krystian Puch"
-                     class="img-fluid rounded-circle w-75 shadow-lg">
-            </div>
-            <div class="col-md-6 text-md-start text-center px-0">
-                <h1 class="display-3 text-primary">{{ _('Hello!') }}</h1>
-                <h2 class="h4 text-secondary mb-3">{{ _('Business & Data Analyst · Computer Science Engineer') }}</h2>
-                <p class="lead" style="text-align: justify;">
-                    {{ _('Computer Science Engineer specializing in data analysis and process automation, with hands-on experience in SQL, Python (Pandas, NumPy), Excel, and BI tools. Currently pursuing Data Analytics (Business Intelligence) at UWSB Merito Wrocław and building end-to-end ETL pipelines, analytical dashboards, and web applications.') }}
-                </p>
-                <div class="mt-3 d-flex justify-content-center justify-content-md-start gap-2">
-                    <a href="{{ url_for('main.set_language', lang_code='en') }}">
-                        <img src="https://flagcdn.com/gb.svg" alt="English" width="32" height="24" class="rounded shadow-sm">
-                    </a>
-                    <a href="{{ url_for('main.set_language', lang_code='pl') }}">
-                        <img src="https://flagcdn.com/pl.svg" alt="Polski" width="32" height="24" class="rounded shadow-sm">
-                    </a>
+    <!-- ─── HERO SECTION ─── -->
+    <header id="main" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <div class="status-badge">
+                        <span class="status-dot"></span>
+                        {{ _('Open to Data & Business Analyst roles · Wrocław / Remote') }}
+                    </div>
+
+                    <h1 class="hero-title">Krystian Puch</h1>
+                    <div class="hero-subtitle">{{ _('Business & Data Analyst · Computer Science Engineer') }}</div>
+
+                    <p class="hero-summary">
+                        {{ _('Computer Science Engineer specializing in data analysis and process automation, with hands-on experience in SQL, Python (Pandas, NumPy), Excel, and BI tools. Currently pursuing Economic & Data Analytics (Business Intelligence) at UWSB Merito Wrocław and building end-to-end ETL pipelines, analytical dashboards, and web applications.') }}
+                    </p>
+
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <a href="#projects" class="btn-exec-primary">
+                            <i class="fas fa-layer-group"></i> {{ _('Explore Projects') }}
+                        </a>
+                        <a href="#contact" class="btn-exec-secondary">
+                            <i class="fas fa-envelope"></i> {{ _('Get in Touch') }}
+                        </a>
+                        <a href="https://github.com/Krystian137" target="_blank" rel="noopener noreferrer"
+                           class="social-icon-btn" title="GitHub" aria-label="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/krystian-puch137/" target="_blank" rel="noopener noreferrer"
+                           class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="hero-metric-card">
+                            <div class="hero-metric-value">4+ {{ _('yrs') }}</div>
+                            <div class="hero-metric-label">{{ _('E-commerce & Data Quality') }}</div>
+                        </div>
+                        <div class="hero-metric-card">
+                            <div class="hero-metric-value">128k+</div>
+                            <div class="hero-metric-label">{{ _('Market Records Analyzed') }}</div>
+                        </div>
+                        <div class="hero-metric-card">
+                            <div class="hero-metric-value">Google</div>
+                            <div class="hero-metric-label">{{ _('Data Analytics Certified') }}</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="mt-4">
-                    <a href="#resume" class="btn cherry-blossom-pink m-1 btn-lg">{{ _('Resume') }}</a>
-                    <a href="#projects" class="btn cherry-blossom-pink m-1 btn-lg">{{ _('Projects') }}</a>
-                    <a href="#contact" class="btn cherry-blossom-pink m-1 btn-lg">{{ _('Contact') }}</a>
+
+                <div class="col-lg-5">
+                    <div class="hero-photo-frame">
+                        <img src="{{ url_for('static', filename='assets/img/avatar.png') }}"
+                             alt="Krystian Puch"
+                             class="hero-photo">
+                        <div class="hero-floating-card">
+                            <div class="hero-floating-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="small">
+                                <div class="fw-bold text-dark">UWSB Merito · Business Intelligence</div>
+                                <div class="text-muted" style="font-size: 0.78rem;">B.Eng. Computer Science (2022–2026)</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
+    </header>
 
-    <section id="resume" class="container py-5 animate-section" data-aos="fade-up" style="min-height: 100vh;">
+    <!-- ─── CORE SKILLS ─── -->
+    <section id="skills" class="py-5">
+        <div class="container py-4">
+            <div class="section-eyebrow">01 / {{ _('Capabilities') }}</div>
+            <h2 class="section-heading">{{ _('Core Skills & Tech Stack') }}</h2>
+            <p class="section-sub">
+                {{ _('Combining analytical rigor with software engineering fundamentals to turn raw data into reliable pipelines, clear visualizations, and business decisions.') }}
+            </p>
 
-        <!-- Technologies Section -->
-        <div class="row mt-5">
-            <div class="col text-center fade-up">
-                <h1 class="display-3 text-primary">{{ _('Technologies') }}</h1>
-                <p>{{ _('Technologies & tools I work with:') }}</p>
-            </div>
-        </div>
-        <div class="row justify-content-center fade-up mb-5">
-            <div class="col-md-9">
-                <ul class="list-unstyled d-flex flex-wrap justify-content-center">
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-python fa-3x"></i><br>Python</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-pandas-plain fa-3x"></i><br>Pandas</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-numpy-plain fa-3x"></i><br>NumPy</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-postgresql-plain fa-3x"></i><br>PostgreSQL</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-mysql-plain fa-3x"></i><br>MySQL</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-sqlalchemy-plain fa-3x"></i><br>SQLAlchemy</li>
-                    <li class="m-3 tech-icon text-center"><i class="fas fa-file-excel fa-3x"></i><br>Excel / Sheets</li>
-                    <li class="m-3 tech-icon text-center"><i class="fas fa-chart-line fa-3x"></i><br>Tableau / BI</li>
-                    <li class="m-3 tech-icon text-center"><i class="fas fa-database fa-3x"></i><br>BigQuery / SQL</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-django-plain fa-3x"></i><br>Django</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-flask-original-wordmark fa-3x"></i><br>Flask</li>
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-js fa-3x"></i><br>JavaScript</li>
-                    <li class="m-3 tech-icon text-center"><i class="devicon-typescript-plain fa-3x"></i><br>TypeScript</li>
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-docker fa-3x"></i><br>Docker</li>
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-linux fa-3x"></i><br>Linux / Nginx</li>
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-git fa-3x"></i><br>Git</li>
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-github fa-3x"></i><br>GitHub Actions</li>
-                    <li class="m-3 tech-icon text-center"><i class="fab fa-bootstrap fa-3x"></i><br>Bootstrap</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="row mb-5">
-            <div class="col text-center fade-up">
-                <h1 class="display-3 text-primary">{{ _('Resume') }}</h1>
-            </div>
-        </div>
-
-        <div class="row">
-            <!-- Experience Section -->
-            <div class="col-md-3 mb-4 mb-md-0 fade-left">
-                <h3>{{ _('Experience') }}</h3>
-            </div>
-
-            <div class="col-md-9">
-                <!-- Freelance Web Developer -->
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <strong>2025 – {{ _('Present') }}</strong>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>{{ _('Freelance Web Developer (Remote)') }} — <a href="https://costarizada.pl" target="_blank" class="text-decoration-none">costarizada.pl</a></h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Designed and deployed a commercial web application for a dog breeding business. Collaborated with the client to gather requirements and translate business needs into technical specifications, implemented a relational MySQL database, and delivered end-to-end Django deployment with SEO optimization.') }}
-                        </p>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3 class="h5 fw-bold mb-3">{{ _('Data & BI') }}</h3>
+                        <div>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">BigQuery</span>
+                            <span class="skill-tag">Tableau</span>
+                            <span class="skill-tag">Excel (Pivot / VLOOKUP)</span>
+                            <span class="skill-tag">Google Sheets</span>
+                            <span class="skill-tag">ETL Processes</span>
+                            <span class="skill-tag">Data Cleaning</span>
+                            <span class="skill-tag">Statistical Analysis</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- SEBIT24 -->
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <strong>2021 – {{ _('Present') }}</strong>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>{{ _('Sebit24, Lutynia — E-commerce and IT Support Assistant') }}</h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Monitored and maintained data quality across inventory management systems and product databases, ensuring 100%% data consistency. Analyzed sales and operational trends using Excel, modeled operational workflows to improve supply chain logistics and predict peak staffing needs, and supported web application maintenance and daily e-commerce operations.') }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-4">
-
-            <!-- Education Section -->
-            <div class="col-md-3 mb-4 mb-md-0 fade-left">
-                <h3>{{ _('Education') }}</h3>
-            </div>
-
-            <div class="col-md-9">
-                <!-- UWSB Merito -->
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <strong>2026 – {{ _('Present') }}</strong>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>{{ _('UWSB Merito Wrocław — Data Analytics (Business Intelligence)') }}</h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Graduate studies focused on Business Intelligence, statistical analysis, data modeling, ETL pipelines, and data-driven decision making.') }}
-                        </p>
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><i class="fab fa-python"></i></div>
+                        <h3 class="h5 fw-bold mb-3">{{ _('Python & Analytics') }}</h3>
+                        <div>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Pandas</span>
+                            <span class="skill-tag">NumPy</span>
+                            <span class="skill-tag">Matplotlib</span>
+                            <span class="skill-tag">SQLAlchemy</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">pytest</span>
+                            <span class="skill-tag">Jupyter</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Wroclaw Business University -->
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <strong>2022 – 2026</strong>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>{{ _('Wroclaw Business University of Applied Sciences') }}</h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Bachelor of Engineering in Computer Science (Specialization: Web Engineering). Built a strong foundation in programming, relational database design, full-stack web development, computer networks, and IT project management.') }}
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Technical Secondary School -->
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <strong>2017 – 2021</strong>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>{{ _('Technical Secondary School No. 1 (Kemal Mustafa Atatürk)') }}</h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Specialized in Computer Science with an extended curriculum in Mathematics and Physics, covering databases, networking, Linux/Windows server administration, and web programming fundamentals.') }}
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <hr class="my-4">
-
-            <!-- Certifications & Courses Section -->
-            <div class="col-md-3 mb-4 mb-md-0 fade-left">
-                <h3>{{ _('Certifications & Courses') }}</h3>
-            </div>
-
-            <div class="col-md-9">
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <span class="badge bg-primary">{{ _('Certificate') }}</span>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>Google Data Analytics Professional Certificate</h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Comprehensive hands-on program covering the complete data analysis lifecycle: data cleaning, SQL, BigQuery, spreadsheets, Tableau visualization, R/Python analytics, and stakeholder storytelling.') }}
-                        </p>
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><i class="fas fa-database"></i></div>
+                        <h3 class="h5 fw-bold mb-3">{{ _('Databases & Web') }}</h3>
+                        <div>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">SQLite</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">Flask</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">JavaScript</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="row mb-4 fade-up">
-                    <div class="col-md-3 text-md-end text-center">
-                        <span class="badge bg-secondary">Udemy</span>
-                    </div>
-                    <div class="col-md-9 text-md-start text-center">
-                        <h5>{{ _('100 Days of Code: Python Pro Bootcamp & Full-Stack Web Development') }}</h5>
-                        <p class="lead" style="text-align: justify;">
-                            {{ _('Project-based specialization in Python automation, Pandas/NumPy data analysis, Flask/Django back-end engineering, JavaScript, and PostgreSQL.') }}
-                        </p>
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-card-icon"><i class="fas fa-gears"></i></div>
+                        <h3 class="h5 fw-bold mb-3">{{ _('DevOps & Languages') }}</h3>
+                        <div>
+                            <span class="skill-tag">Git &amp; GitHub</span>
+                            <span class="skill-tag">GitHub Actions</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">Linux</span>
+                            <span class="skill-tag">Nginx</span>
+                            <span class="skill-tag">Prompt Engineering</span>
+                            <span class="skill-tag">{{ _('Polish (Native)') }}</span>
+                            <span class="skill-tag">{{ _('English (C1)') }}</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="container py-5" id="projects" data-aos="fade-up">
-        <div class="row mb-5">
-            <div class="col text-center">
-                <h1 class="display-3 text-primary">{{ _('Projects') }}</h1>
-                <p class="lead">{{ _('Explore some of the key data & web engineering projects I have built!') }}</p>
-            </div>
-        </div>
+    <!-- ─── EXPERIENCE ─── -->
+    <section id="experience" class="py-5 bg-white border-top border-bottom" style="border-color: var(--border-light) !important;">
+        <div class="container py-4">
+            <div class="section-eyebrow">02 / {{ _('Career') }}</div>
+            <h2 class="section-heading">{{ _('Work Experience') }}</h2>
+            <p class="section-sub">{{ _('Hands-on experience maintaining production data quality, modeling operational workflows, and delivering commercial web applications.') }}</p>
 
-        <!-- Steam Chest Prices -->
-        <div class="row mb-5 align-items-center">
-            <div class="col-md-6 text-md-start">
-                <a href="{{ url_for('main.steam_chests') }}" class="text-decoration-none link-hover">
-                    <h3>{{ _('Steam Chest Prices — ETL & Market Analytics') }}</h3>
-                </a>
-                <p class="lead" style="text-align: justify;">
-                    {{ _('End-to-end data pipeline and Flask analytics platform tracking 39 CS2 weapon cases across 128,000+ historical records (2013–2026). Features automated daily GitHub Actions ETL, SQL window functions, Risk vs. Return & Sharpe ratio analysis, correlation heatmaps, monthly seasonality, Z-score price anomaly detection, portfolio benchmarking (Alpha, Beta, HHI), and a 30-test pytest CI suite.') }}
-                </p>
-                <a href="https://github.com/Krystian137/SteamChestPrices" target="_blank" class="btn btn-outline-dark btn-sm me-2 mb-2">
-                    <i class="fab fa-github"></i> {{ _('View on GitHub') }}
-                </a>
-                <a href="{{ url_for('main.steam_chests') }}" class="btn btn-outline-primary btn-sm mb-2">
-                    {{ _('See More') }}
-                </a>
-            </div>
-            <div class="col-md-6 text-center">
-                <a href="{{ url_for('main.steam_chests') }}">
-                    <img src="{{ url_for('static', filename='assets/img/SteamChestsPrices/SteamChestsRepresentative.png') }}"
-                         alt="Steam Chest Prices Project"
-                         class="img-fluid rounded shadow-lg img-zoom">
-                </a>
-            </div>
-        </div>
+            <div class="timeline">
+                <!-- Freelance -->
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <div class="resume-card">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">{{ _('Freelance Web Developer (Remote)') }}</h3>
+                                <div class="text-muted small">
+                                    <a href="https://costarizada.pl" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none">costarizada.pl</a>
+                                    · {{ _('Commercial Web Application for a Dog Breeding Business') }}
+                                </div>
+                            </div>
+                            <span class="resume-period">2025 – {{ _('Present') }}</span>
+                        </div>
+                        <ul class="resume-bullets">
+                            <li>{{ _('Collaborated directly with the client to gather requirements and translate business needs into technical specifications.') }}</li>
+                            <li>{{ _('Designed and implemented a structured relational MySQL database to manage digital content and offers.') }}</li>
+                            <li>{{ _('Handled end-to-end Django production deployment and technical SEO optimization to improve search visibility.') }}</li>
+                        </ul>
+                    </div>
+                </div>
 
-        <!-- MyFilmSay -->
-        <div class="row mb-5 align-items-center">
-            <div class="col-md-6 text-md-start">
-                <a href="{{ url_for('main.myfilmsay') }}" class="text-decoration-none link-hover">
-                    <h3>MyFilmSay — Django Platform &amp; Movie Recommender</h3>
-                </a>
-                <p class="lead" style="text-align: justify;">
-                    {{ _('Full-stack movie review and analytics platform built with Django and PostgreSQL. Integrates the TMDB REST API, role-based access control (RBAC), asynchronous Fetch API commenting & voting, a content-based movie recommendation engine (Cosine Similarity), and an interactive catalog analytics dashboard with CSV export and Django CI tests.') }}
-                </p>
-                <a href="https://github.com/Krystian137/MyFilmSay-Cleaner" target="_blank" class="btn btn-outline-dark btn-sm me-2 mb-2">
-                    <i class="fab fa-github"></i> {{ _('View on GitHub') }}
-                </a>
-                <a href="{{ url_for('main.myfilmsay') }}" class="btn btn-outline-primary btn-sm mb-2">
-                    {{ _('See More') }}
-                </a>
-            </div>
-            <div class="col-md-6 text-center">
-                <a href="{{ url_for('main.myfilmsay') }}">
-                    <img src="{{ url_for('static', filename='assets/img/movieReviewers/MovieReviewersRepresentative.png') }}"
-                         alt="MyFilmSay Project"
-                         class="img-fluid rounded shadow-lg img-zoom">
-                </a>
-            </div>
-        </div>
-
-        <!-- Trener CKZ -->
-        <div class="row mb-5 align-items-center">
-            <div class="col-md-6 text-md-start">
-                <a href="https://github.com/Krystian137/Pomoc-w-nauce-do-CKZ" target="_blank" class="text-decoration-none link-hover">
-                    <h3>{{ _('Trener CKZ — Interactive Exam Prep App') }}</h3>
-                </a>
-                <p class="lead" style="text-align: justify;">
-                    {{ _('Modern React 19 + TypeScript + Vite web application supporting preparation for the Polish Transport Professional Competence Certificate (CKZ). Includes structured daily lessons, searchable study materials, mock exams with explanations, driver work-time schedule validation (EC 561/2006), and gamified progress tracking.') }}
-                </p>
-                <a href="https://github.com/Krystian137/Pomoc-w-nauce-do-CKZ" target="_blank" class="btn btn-outline-dark btn-sm me-2 mb-2">
-                    <i class="fab fa-github"></i> {{ _('View on GitHub') }}
-                </a>
-            </div>
-            <div class="col-md-6 text-center">
-                <a href="{{ url_for('main.other_projects') }}">
-                    <img src="{{ url_for('static', filename='assets/img/checklist.png') }}"
-                         alt="Trener CKZ and Other Projects"
-                         class="img-fluid rounded shadow-lg img-zoom">
-                </a>
+                <!-- Sebit24 -->
+                <div class="timeline-item">
+                    <span class="timeline-dot"></span>
+                    <div class="resume-card">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                            <div>
+                                <h3 class="h5 fw-bold mb-1">{{ _('E-commerce and IT Support Assistant') }}</h3>
+                                <div class="text-muted small">Sebit24 · Lutynia</div>
+                            </div>
+                            <span class="resume-period">2021 – {{ _('Present') }}</span>
+                        </div>
+                        <ul class="resume-bullets">
+                            <li>{{ _('Monitored and maintained data quality across inventory management systems and product databases, ensuring 100%% data consistency.') }}</li>
+                            <li>{{ _('Analyzed sales and operational trends using Excel to support daily decision-making.') }}</li>
+                            <li>{{ _('Modeled operational workflows to improve supply chain logistics and predict staffing needs during peak periods.') }}</li>
+                            <li>{{ _('Supported web application maintenance, hardware diagnostics, and daily e-commerce order fulfillment.') }}</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <footer id="contact" class="py-5 mt-5 bg-white">
-        <div class="container px-4 px-lg-5">
-            <div class="row text-center text-md-start">
-                <div class="col-md-6 mb-4 mb-md-0">
-                    <h5 class="mb-3">{{ _('Contact') }}</h5>
-                    <ul class="list-unstyled">
-                        <li class="mb-2">
-                            <i class="fas fa-envelope me-2 text-primary"></i>
-                            <a href="mailto:krystian.puch01@gmail.com" class="text-dark text-decoration-none">
-                                krystian.puch01@gmail.com
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <i class="fas fa-phone me-2 text-primary"></i>
-                            <a href="tel:+48570167601" class="text-dark text-decoration-none">
-                                +48 570 167 601
-                            </a>
-                        </li>
-                        <li class="mb-2">
-                            <i class="fas fa-map-marker-alt me-2 text-primary"></i>
-                            Wrocław, Poland
-                        </li>
-                    </ul>
+    <!-- ─── EDUCATION & CERTIFICATIONS ─── -->
+    <section id="education" class="py-5">
+        <div class="container py-4">
+            <div class="section-eyebrow">03 / {{ _('Background') }}</div>
+            <h2 class="section-heading">{{ _('Education & Certifications') }}</h2>
+            <p class="section-sub">{{ _('Academic foundation in Computer Science combined with specialized Business Intelligence studies and industry certification.') }}</p>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="resume-card h-100">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <span class="resume-period">2026 – {{ _('Present') }}</span>
+                            <span class="badge text-bg-light border">Business Intelligence</span>
+                        </div>
+                        <h3 class="h5 fw-bold mt-2 mb-1">{{ _('UWSB Merito Wrocław') }}</h3>
+                        <div class="text-primary fw-semibold small mb-2">{{ _('Economic & Data Analytics (Specialization: Business Intelligence)') }}</div>
+                        <p class="text-muted small mb-0">
+                            {{ _('Graduate studies focused on economic & business analysis, Business Intelligence, statistical modeling, ETL pipelines, and data-driven decision making.') }}
+                        </p>
+                    </div>
                 </div>
 
-                <div class="col-md-6 d-flex flex-column align-items-center align-items-md-end">
-                    <h5 class="mb-3">{{ _('Socials') }}</h5>
-                    <ul class="list-inline">
-                        <li class="list-inline-item mx-2">
-                            <a href="https://github.com/Krystian137" target="_blank" class="text-dark text-decoration-none" aria-label="GitHub">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fas fa-circle fa-stack-2x text-dark"></i>
-                                    <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                        <li class="list-inline-item mx-2">
-                            <a href="https://costarizada.pl" target="_blank" class="text-dark text-decoration-none" aria-label="Commercial Project">
-                                <span class="fa-stack fa-lg">
-                                    <i class="fas fa-circle fa-stack-2x text-primary"></i>
-                                    <i class="fas fa-globe fa-stack-1x fa-inverse"></i>
-                                </span>
-                            </a>
-                        </li>
-                    </ul>
+                <div class="col-lg-6">
+                    <div class="resume-card h-100">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <span class="resume-period">2022 – 2026</span>
+                            <span class="badge text-bg-light border">B.Eng.</span>
+                        </div>
+                        <h3 class="h5 fw-bold mt-2 mb-1">{{ _('Wroclaw Business University of Applied Sciences') }}</h3>
+                        <div class="text-primary fw-semibold small mb-2">{{ _('Bachelor of Engineering in Computer Science (Web Engineering)') }}</div>
+                        <p class="text-muted small mb-0">
+                            {{ _('Strong engineering foundation in programming, relational database design, full-stack web architecture, computer networks, and IT project management.') }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="cert-card h-100">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <span class="badge bg-primary">{{ _('Professional Certificate') }}</span>
+                            <i class="fas fa-award text-primary fs-5"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mt-2 mb-1">Google Data Analytics Professional Certificate</h3>
+                        <p class="text-muted small mb-0">
+                            {{ _('Comprehensive hands-on program covering the full analytics lifecycle: data cleaning, SQL, BigQuery, spreadsheets, Tableau visualization, R/Python analytics, and stakeholder storytelling.') }}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="resume-card h-100">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <span class="resume-period">2017 – 2021</span>
+                            <span class="badge text-bg-light border">Udemy + IT School</span>
+                        </div>
+                        <h3 class="h5 fw-bold mt-2 mb-1">{{ _('Technical Secondary School No. 1 & Specializations') }}</h3>
+                        <p class="text-muted small mb-0">
+                            {{ _('IT profile with extended Mathematics & Physics, supplemented by intensive project-based Python (100 Days of Code: Data Science & Automation) and Full-Stack Web Development courses.') }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FEATURED PROJECTS ─── -->
+    <section id="projects" class="py-5 bg-white border-top" style="border-color: var(--border-light) !important;">
+        <div class="container py-4">
+            <div class="section-eyebrow">04 / {{ _('Portfolio') }}</div>
+            <h2 class="section-heading">{{ _('Featured Projects') }}</h2>
+            <p class="section-sub">{{ _('Selected end-to-end projects demonstrating ETL automation, statistical market analysis, recommendation algorithms, and production web engineering.') }}</p>
+
+            <div class="row g-4">
+                <!-- SteamChestPrices -->
+                <div class="col-lg-6">
+                    <article class="project-card">
+                        <a href="{{ url_for('main.steam_chests') }}" class="project-thumb-wrap">
+                            <img src="{{ url_for('static', filename='assets/img/SteamChestsPrices/SteamChestsRepresentative.png') }}"
+                                 alt="SteamChestPrices Analytics Dashboard" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <div class="project-category">{{ _('Data Analytics · ETL · Time Series') }}</div>
+                            <h3 class="project-title">SteamChestPrices — CS2 Market Analytics</h3>
+                            <p class="project-desc">
+                                {{ _('Automated CS2 Steam Market ETL pipeline and Flask analytics platform tracking 39 weapon cases across 128,000+ historical records (2013–2026). Includes daily GitHub Actions updates, SQL window functions, Risk–Return & Sharpe analysis, correlation heatmap, Z-score anomaly detection, portfolio benchmarking (Alpha, Beta, HHI), public REST API v1, Excel (.xlsx) export, and 38 pytest CI tests.') }}
+                            </p>
+                            <div class="project-stack">
+                                <span class="project-pill">Python</span>
+                                <span class="project-pill">Pandas / NumPy</span>
+                                <span class="project-pill">SQL / SQLite</span>
+                                <span class="project-pill">Flask</span>
+                                <span class="project-pill">GitHub Actions</span>
+                                <span class="project-pill">38 Tests</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="https://github.com/Krystian137/SteamChestPrices" target="_blank" rel="noopener noreferrer" class="btn-exec-primary btn-sm">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="{{ url_for('main.steam_chests') }}" class="btn-exec-secondary btn-sm">
+                                    {{ _('Case Study') }} →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- MyFilmSay -->
+                <div class="col-lg-6">
+                    <article class="project-card">
+                        <a href="{{ url_for('main.myfilmsay') }}" class="project-thumb-wrap">
+                            <img src="{{ url_for('static', filename='assets/img/movieReviewers/MovieReviewersRepresentative.png') }}"
+                                 alt="MyFilmSay Django Platform" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <div class="project-category">{{ _('Full-Stack · Recommender System · BI') }}</div>
+                            <h3 class="project-title">MyFilmSay — Django Platform &amp; Recommender</h3>
+                            <p class="project-desc">
+                                {{ _('Full-stack movie review and catalog analytics platform built with Django and PostgreSQL. Integrates the TMDB REST API, role-based access control (RBAC), asynchronous Fetch API commenting & voting, a Content-Based Movie Recommender (Cosine Similarity), catalog analytics with CSV export, and 29 automated Django CI tests.') }}
+                            </p>
+                            <div class="project-stack">
+                                <span class="project-pill">Django</span>
+                                <span class="project-pill">PostgreSQL</span>
+                                <span class="project-pill">Cosine Similarity</span>
+                                <span class="project-pill">TMDB API</span>
+                                <span class="project-pill">RBAC</span>
+                                <span class="project-pill">29 Tests</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="https://github.com/Krystian137/MyFilmSay-Cleaner" target="_blank" rel="noopener noreferrer" class="btn-exec-primary btn-sm">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                                <a href="{{ url_for('main.myfilmsay') }}" class="btn-exec-secondary btn-sm">
+                                    {{ _('Case Study') }} →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Trener CKZ -->
+                <div class="col-lg-6">
+                    <article class="project-card">
+                        <a href="https://krystian137.github.io/Pomoc-w-nauce-do-CKZ/" target="_blank" rel="noopener noreferrer" class="project-thumb-wrap">
+                            <img src="{{ url_for('static', filename='assets/img/analytics.png') }}"
+                                 alt="Trener CKZ Web Application" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <div class="project-category">{{ _('TypeScript · React 19 · Live App') }}</div>
+                            <h3 class="project-title">{{ _('Trener CKZ — Interactive Exam Prep App') }}</h3>
+                            <p class="project-desc">
+                                {{ _('Modern React 19 + TypeScript + Vite web application supporting preparation for the Polish Transport Professional Competence Certificate (CKZ). Includes structured daily lessons, searchable study materials, mock exams with explanations, EC 561/2006 driver schedule validator, and gamified progress tracking.') }}
+                            </p>
+                            <div class="project-stack">
+                                <span class="project-pill">TypeScript</span>
+                                <span class="project-pill">React 19</span>
+                                <span class="project-pill">Vite 8</span>
+                                <span class="project-pill">Tailwind CSS</span>
+                                <span class="project-pill">GitHub Pages</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="https://krystian137.github.io/Pomoc-w-nauce-do-CKZ/" target="_blank" rel="noopener noreferrer" class="btn-exec-primary btn-sm">
+                                    <i class="fas fa-arrow-up-right-from-square"></i> Live Demo
+                                </a>
+                                <a href="https://github.com/Krystian137/Pomoc-w-nauce-do-CKZ" target="_blank" rel="noopener noreferrer" class="btn-exec-secondary btn-sm">
+                                    <i class="fab fa-github"></i> GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Commercial + Practice -->
+                <div class="col-lg-6">
+                    <article class="project-card">
+                        <a href="{{ url_for('main.other_projects') }}" class="project-thumb-wrap">
+                            <img src="{{ url_for('static', filename='assets/img/checklist.png') }}"
+                                 alt="Commercial and Technical Projects" loading="lazy">
+                        </a>
+                        <div class="project-body">
+                            <div class="project-category">{{ _('Commercial Delivery & Engineering Practice') }}</div>
+                            <h3 class="project-title">costarizada.pl &amp; {{ _('Technical Practice Projects') }}</h3>
+                            <p class="project-desc">
+                                {{ _('End-to-end commercial Django + MySQL web application delivered for a client (costarizada.pl) alongside a collection of focused Python automation, web scraping, and backend engineering projects.') }}
+                            </p>
+                            <div class="project-stack">
+                                <span class="project-pill">Django</span>
+                                <span class="project-pill">MySQL</span>
+                                <span class="project-pill">SEO</span>
+                                <span class="project-pill">Python Automation</span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="https://costarizada.pl" target="_blank" rel="noopener noreferrer" class="btn-exec-primary btn-sm">
+                                    <i class="fas fa-globe"></i> costarizada.pl
+                                </a>
+                                <a href="{{ url_for('main.other_projects') }}" class="btn-exec-secondary btn-sm">
+                                    {{ _('More Projects') }} →
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── EXECUTIVE FOOTER / CONTACT ─── -->
+    <footer id="contact" class="exec-footer">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-6">
+                    <div class="section-eyebrow" style="color: #60a5fa;">05 / {{ _('Contact') }}</div>
+                    <h3 class="h2 fw-bold mb-2">{{ _("Let's work together") }}</h3>
+                    <p class="mb-0" style="color: #94a3b8; max-width: 480px;">
+                        {{ _('Open to Junior Data Analyst, Junior Business Analyst, BI Analyst, and Python / Data Engineering opportunities in Wrocław, hybrid, or remote.') }}
+                    </p>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                        <a href="mailto:krystian.puch01@gmail.com" class="footer-contact-pill">
+                            <i class="fas fa-envelope text-primary"></i> krystian.puch01@gmail.com
+                        </a>
+                        <a href="tel:+48570167601" class="footer-contact-pill">
+                            <i class="fas fa-phone text-primary"></i> +48 570 167 601
+                        </a>
+                        <a href="https://www.linkedin.com/in/krystian-puch137/" target="_blank" rel="noopener noreferrer" class="footer-contact-pill">
+                            <i class="fab fa-linkedin text-primary"></i> LinkedIn
+                        </a>
+                        <a href="https://github.com/Krystian137" target="_blank" rel="noopener noreferrer" class="footer-contact-pill">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <hr class="my-4"/>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);" />
 
-            <div class="row">
-                <div class="col text-center small text-muted fst-italic">
-                    &copy; 2026 Krystian Puch. {{ _('All rights reserved.') }}
-                </div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center small" style="color: #94a3b8;">
+                <span>&copy; 2026 Krystian Puch · Wrocław, Poland. {{ _('All rights reserved.') }}</span>
+                <span>{{ _('Built with Python, Flask & Flask-Babel') }}</span>
             </div>
         </div>
     </footer>
 
+    <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" title="Back to top">↑</button>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 </body>
 </html>

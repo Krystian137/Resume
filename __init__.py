@@ -20,6 +20,10 @@ def create_app(test_config: dict | None = None):
 
     Babel(app, locale_selector=get_locale)
 
+    @app.context_processor
+    def inject_locale():
+        return {"current_lang": get_locale() or "en"}
+
     from routes import main
     app.register_blueprint(main)
 

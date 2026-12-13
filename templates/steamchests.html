@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
           crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet"/>
-    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
 </head>
 <body class="celeste">
@@ -146,13 +146,13 @@
 
     <section id="about" class="py-5">
         <div class="container">
-            <div class="row mt-5" data-aos="fade-up" data-aos-duration="800">
+            <div class="row mt-5">
                 <div class="col text-center">
                     <h1 class="display-3 text-primary">{{ _('Technologies') }}</h1>
                     <p>{{ _('Technologies used:') }}</p>
                 </div>
             </div>
-            <div class="row justify-content-center" data-aos="fade-up" data-aos-duration="800">
+            <div class="row justify-content-center">
                 <div class="col-md-10">
                     <ul class="list-unstyled d-flex flex-wrap justify-content-center">
                         <li class="m-3 tech-icon"><i class="fab fa-html5 fa-3x"></i><br>HTML5</li>
@@ -172,7 +172,7 @@
                 </div>
             </div>
 
-            <div class="row align-items-center my-5" data-aos="fade-up" data-aos-duration="800">
+            <div class="row align-items-center my-5">
                 <div class="col-md-6 text-center order-md-2">
                     <img src="{{ url_for('static', filename='assets/img/SteamChestsPrices/idea.png') }}" alt="Idea" class="img-fluid w-75 rounded shadow img-zoom">
                 </div>
@@ -190,7 +190,7 @@
 
             <div class="row align-items-center my-5">
                 <div class="row align-items-center my-5">
-                    <div class="row my-5" data-aos="fade-up" data-aos-duration="800">
+                    <div class="row my-5">
                         <div class="col-md-12 text-center">
                             <h2 class="display-5 mb-3 text-primary">{{ _('More about the project') }}</h2>
                             <p>Overview<p>
@@ -205,7 +205,7 @@
                     </div>
 
                     <div class="container my-5">
-                        <div class="row align-items-center mb-5" data-aos="fade-up" data-aos-duration="800">
+                        <div class="row align-items-center mb-5">
                             <div class="col-md-5 text-center">
                                 <img src="{{ url_for('static', filename='assets/img/SteamChestsPrices/more.png') }}"
                                      alt="More About Project"
@@ -243,10 +243,10 @@
                             </div>
                         </div>
 
-                        <h2 class="display-5 mb-3 text-primary text-center" data-aos="fade-up" data-aos-duration="800">
+                        <h2 class="display-5 mb-3 text-primary text-center">
                             {{ _('Key Features') }}
                         </h2>
-                        <div class="row text-center g-4" data-aos="fade-up" data-aos-duration="800">
+                        <div class="row text-center g-4">
                             <div class="col-md-4">
                                 <div class="bg-white rounded shadow-sm p-4 h-100 img-zoom">
                                     <i class="fas fa-user-lock text-primary fs-2 mb-3"></i>
@@ -296,7 +296,7 @@
         </div>
     </section>
 
-    <section id="home" class="container py-5" data-aos="fade-up" data-aos-duration="800">
+    <section id="home" class="container py-5">
         <div class="row mb-5">
             <div class="col-md-6 text-md-end order-md-1">
                 <h3 class="display-4 mb-4 text-primary">{{ _('Home') }}</h3>
@@ -316,7 +316,7 @@
         </div>
     </section>
 
-    <section id="user-chests" class="container py-5" data-aos="fade-up" data-aos-duration="800">
+    <section id="user-chests" class="container py-5">
         <div class="row mb-5">
             <div class="col-md-6 text-md-start order-md-2">
                 <h3 class="display-4 mb-4 text-primary">{{ _('User Chests') }}</h3>
@@ -338,7 +338,7 @@
         </div>
     </section>
 
-    <section id="chest-page" class="container py-5" data-aos="fade-up" data-aos-duration="800">
+    <section id="chest-page" class="container py-5">
         <div class="row mb-5">
             <div class="col-md-6 text-md-end order-md-1">
                 <h3 class="display-4 mb-4 text-primary">{{ _('Chest Page') }}</h3>
@@ -358,7 +358,7 @@
         </div>
     </section>
 
-    <section id="calculator" class="container py-5" data-aos="fade-up" data-aos-duration="800">
+    <section id="calculator" class="container py-5">
         <div class="row mb-5">
             <div class="col-md-6 text-md-start order-md-2">
                 <h3 class="display-4 mb-4 text-primary">{{ _('Calculator') }}</h3>
@@ -380,7 +380,7 @@
         </div>
     </section>
 
-    <section id="login" class="container py-5" data-aos="fade-up" data-aos-duration="800">
+    <section id="login" class="container py-5">
         <div class="row mb-5">
             <div class="col-md-6 text-md-end order-md-1">
                 <h3 class="display-4 mb-4 text-primary">{{ _('Login/Register') }}</h3>
@@ -430,7 +430,7 @@
                     <h5 class="mb-3">{{ _('Socials') }}</h5>
                     <ul class="list-inline">
                         <li class="list-inline-item mx-2">
-                            <a href="https://www.linkedin.com/public-profile/settings?trk=d_flagship3_profile_self_view_public_profile" target="_blank" class="text-dark text-decoration-none">
+                            <a href="https://www.linkedin.com/in/krystian-puch137/" target="_blank" class="text-dark text-decoration-none">
                                 <span class="fa-stack fa-lg">
                                     <i class="fas fa-circle fa-stack-2x text-primary"></i>
                                     <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
@@ -461,6 +461,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    
 </body>
 </html>

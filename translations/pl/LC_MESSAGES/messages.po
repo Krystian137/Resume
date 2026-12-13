@@ -2719,3 +2719,174 @@ msgstr "Trener CKZ — Interaktywna aplikacja do nauki na egzamin CKZ"
 
 msgid "Modern React 19 + TypeScript + Vite web application supporting preparation for the Polish Transport Professional Competence Certificate (CKZ). Includes structured daily lessons, searchable study materials, mock exams with explanations, driver work-time schedule validation (EC 561/2006), and gamified progress tracking."
 msgstr "Nowoczesna aplikacja w React 19 + TypeScript + Vite wspierająca naukę do egzaminu na Certyfikat Kompetencji Zawodowych (CKZ). Zawiera plan lekcji, przeszukiwalne materiały, egzaminy próbne z wyjaśnieniami, walidator grafiku czasu pracy kierowców (WE 561/2006) oraz system gamifikacji."
+
+msgid "Skills"
+msgstr "Umiejętności"
+
+msgid "Open to Data & Business Analyst roles · Wrocław / Remote"
+msgstr "Otwarty na role Data & Business Analyst · Wrocław / Zdalnie"
+
+msgid "Computer Science Engineer specializing in data analysis and process automation, with hands-on experience in SQL, Python (Pandas, NumPy), Excel, and BI tools. Currently pursuing Economic & Data Analytics (Business Intelligence) at UWSB Merito Wrocław and building end-to-end ETL pipelines, analytical dashboards, and web applications."
+msgstr "Inżynier informatyki specjalizujący się w analizie danych i automatyzacji procesów, z praktycznym doświadczeniem w SQL, Pythonie (Pandas, NumPy), Excelu oraz narzędziach BI. Obecnie studiuję Analitykę gospodarczą i analizę danych (Business Intelligence) na UWSB Merito Wrocław i tworzę kompletne pipeline'y ETL, dashboardy analityczne oraz aplikacje webowe."
+
+msgid "Explore Projects"
+msgstr "Zobacz projekty"
+
+msgid "Get in Touch"
+msgstr "Skontaktuj się"
+
+msgid "yrs"
+msgstr "lata"
+
+msgid "E-commerce & Data Quality"
+msgstr "E-commerce i jakość danych"
+
+msgid "Market Records Analyzed"
+msgstr "Przeanalizowanych rekordów"
+
+msgid "Data Analytics Certified"
+msgstr "Certyfikat Data Analytics"
+
+msgid "Capabilities"
+msgstr "Kompetencje"
+
+msgid "Core Skills & Tech Stack"
+msgstr "Kluczowe umiejętności i technologie"
+
+msgid "Combining analytical rigor with software engineering fundamentals to turn raw data into reliable pipelines, clear visualizations, and business decisions."
+msgstr "Łączę analityczne podejście z fundamentami inżynierii oprogramowania, zamieniając surowe dane w niezawodne pipeline'y, czytelne wizualizacje i decyzje biznesowe."
+
+msgid "Data & BI"
+msgstr "Dane i BI"
+
+msgid "Python & Analytics"
+msgstr "Python i analityka"
+
+msgid "Databases & Web"
+msgstr "Bazy danych i Web"
+
+msgid "DevOps & Languages"
+msgstr "DevOps i języki"
+
+msgid "Polish (Native)"
+msgstr "Polski (ojczysty)"
+
+msgid "English (C1)"
+msgstr "Angielski (C1)"
+
+msgid "Career"
+msgstr "Kariera"
+
+msgid "Work Experience"
+msgstr "Doświadczenie zawodowe"
+
+msgid "Hands-on experience maintaining production data quality, modeling operational workflows, and delivering commercial web applications."
+msgstr "Praktyczne doświadczenie w dbaniu o jakość danych produkcyjnych, modelowaniu procesów operacyjnych i wdrażaniu komercyjnych aplikacji webowych."
+
+msgid "Commercial Web Application for a Dog Breeding Business"
+msgstr "Komercyjna aplikacja webowa dla hodowli psów"
+
+msgid "Collaborated directly with the client to gather requirements and translate business needs into technical specifications."
+msgstr "Bezpośrednia współpraca z klientem przy zbieraniu wymagań i przekładaniu potrzeb biznesowych na specyfikację techniczną."
+
+msgid "Designed and implemented a structured relational MySQL database to manage digital content and offers."
+msgstr "Zaprojektowanie i wdrożenie relacyjnej bazy danych MySQL do zarządzania treściami i ofertą."
+
+msgid "Handled end-to-end Django production deployment and technical SEO optimization to improve search visibility."
+msgstr "Pełne wdrożenie produkcyjne w Django wraz z techniczną optymalizacją SEO poprawiającą widoczność w wyszukiwarkach."
+
+msgid "E-commerce and IT Support Assistant"
+msgstr "Asystent ds. E-commerce i Wsparcia IT"
+
+msgid "Monitored and maintained data quality across inventory management systems and product databases, ensuring 100%% data consistency."
+msgstr "Monitorowanie i utrzymywanie jakości danych w systemach magazynowych i bazach produktowych (100%% spójności danych)."
+
+msgid "Analyzed sales and operational trends using Excel to support daily decision-making."
+msgstr "Analiza trendów sprzedażowych i operacyjnych w Excelu wspierająca bieżące decyzje biznesowe."
+
+msgid "Modeled operational workflows to improve supply chain logistics and predict staffing needs during peak periods."
+msgstr "Modelowanie procesów operacyjnych wspierające logistykę dostaw i prognozowanie potrzeb kadrowych w szczytach sezonu."
+
+msgid "Supported web application maintenance, hardware diagnostics, and daily e-commerce order fulfillment."
+msgstr "Wsparcie utrzymania aplikacji webowej, diagnostyka sprzętu oraz codzienna obsługa zamówień e-commerce."
+
+msgid "Background"
+msgstr "Wykształcenie"
+
+msgid "Education & Certifications"
+msgstr "Edukacja i certyfikaty"
+
+msgid "Academic foundation in Computer Science combined with specialized Business Intelligence studies and industry certification."
+msgstr "Fundamenty inżynierskie z informatyki połączone ze studiami Business Intelligence i certyfikacją branżową."
+
+msgid "UWSB Merito Wrocław"
+msgstr "UWSB Merito Wrocław"
+
+msgid "Economic & Data Analytics (Specialization: Business Intelligence)"
+msgstr "Analityka gospodarcza i analiza danych (specjalizacja: Business Intelligence)"
+
+msgid "Graduate studies focused on economic & business analysis, Business Intelligence, statistical modeling, ETL pipelines, and data-driven decision making."
+msgstr "Studia skoncentrowane na analizie gospodarczej i biznesowej, Business Intelligence, modelowaniu statystycznym, procesach ETL oraz decyzjach opartych na danych."
+
+msgid "Bachelor of Engineering in Computer Science (Web Engineering)"
+msgstr "Inżynier Informatyki (specjalizacja: Inżynieria internetowa)"
+
+msgid "Strong engineering foundation in programming, relational database design, full-stack web architecture, computer networks, and IT project management."
+msgstr "Solidne podstawy inżynierskie w programowaniu, projektowaniu relacyjnych baz danych, architekturze full-stack, sieciach komputerowych i zarządzaniu projektami IT."
+
+msgid "Professional Certificate"
+msgstr "Certyfikat zawodowy"
+
+msgid "Technical Secondary School No. 1 & Specializations"
+msgstr "Technikum nr 1 oraz kursy specjalizacyjne"
+
+msgid "IT profile with extended Mathematics & Physics, supplemented by intensive project-based Python (100 Days of Code: Data Science & Automation) and Full-Stack Web Development courses."
+msgstr "Profil informatyczny z rozszerzoną matematyką i fizyką, uzupełniony intensywnymi kursami projektowymi Python (Data Science & Automation) oraz Full-Stack Web Development."
+
+msgid "Portfolio"
+msgstr "Portfolio"
+
+msgid "Featured Projects"
+msgstr "Wybrane projekty"
+
+msgid "Selected end-to-end projects demonstrating ETL automation, statistical market analysis, recommendation algorithms, and production web engineering."
+msgstr "Wybrane projekty end-to-end pokazujące automatyzację ETL, analizę statystyczną rynku, algorytmy rekomendacji i produkcyjną inżynierię webową."
+
+msgid "Data Analytics · ETL · Time Series"
+msgstr "Analiza danych · ETL · Szeregi czasowe"
+
+msgid "Automated CS2 Steam Market ETL pipeline and Flask analytics platform tracking 39 weapon cases across 128,000+ historical records (2013–2026). Includes daily GitHub Actions updates, SQL window functions, Risk–Return & Sharpe analysis, correlation heatmap, Z-score anomaly detection, portfolio benchmarking (Alpha, Beta, HHI), public REST API v1, Excel (.xlsx) export, and 38 pytest CI tests."
+msgstr "Zautomatyzowany pipeline ETL i aplikacja analityczna we Flasku śledząca 39 skrzynek CS2 (ponad 128 000 rekordów z lat 2013–2026). Zawiera codzienne aktualizacje GitHub Actions, funkcje okna SQL, analizę Risk–Return i Sharpe'a, heatmapę korelacji, detekcję anomalii Z-score, analitykę portfela (Alpha, Beta, HHI), publiczne REST API v1, eksport Excel (.xlsx) oraz 38 testów pytest w CI."
+
+msgid "Case Study"
+msgstr "Szczegóły"
+
+msgid "Full-Stack · Recommender System · BI"
+msgstr "Full-Stack · System rekomendacji · BI"
+
+msgid "Full-stack movie review and catalog analytics platform built with Django and PostgreSQL. Integrates the TMDB REST API, role-based access control (RBAC), asynchronous Fetch API commenting & voting, a Content-Based Movie Recommender (Cosine Similarity), catalog analytics with CSV export, and 29 automated Django CI tests."
+msgstr "Aplikacja full-stack w Django i PostgreSQL do recenzowania i analizy katalogu filmów. Integruje TMDB REST API, system ról RBAC, asynchroniczne komentarze i głosowanie (Fetch API), silnik rekomendacji filmów (Cosine Similarity), analitykę katalogu z eksportem CSV oraz 29 testów Django w CI."
+
+msgid "TypeScript · React 19 · Live App"
+msgstr "TypeScript · React 19 · Aplikacja Live"
+
+msgid "Modern React 19 + TypeScript + Vite web application supporting preparation for the Polish Transport Professional Competence Certificate (CKZ). Includes structured daily lessons, searchable study materials, mock exams with explanations, EC 561/2006 driver schedule validator, and gamified progress tracking."
+msgstr "Nowoczesna aplikacja w React 19 + TypeScript + Vite wspierająca naukę do egzaminu na Certyfikat Kompetencji Zawodowych (CKZ). Zawiera plan lekcji, przeszukiwalne materiały, egzaminy próbne z wyjaśnieniami, walidator grafiku czasu pracy kierowców (WE 561/2006) oraz system gamifikacji."
+
+msgid "Commercial Delivery & Engineering Practice"
+msgstr "Wdrożenie komercyjne i projekty praktyczne"
+
+msgid "End-to-end commercial Django + MySQL web application delivered for a client (costarizada.pl) alongside a collection of focused Python automation, web scraping, and backend engineering projects."
+msgstr "Komercyjna aplikacja w Django + MySQL zrealizowana od zera dla klienta (costarizada.pl) wraz z zestawem projektów z automatyzacji w Pythonie, web scrapingu i backendu."
+
+msgid "More Projects"
+msgstr "Więcej projektów"
+
+msgid "Let's work together"
+msgstr "Porozmawiajmy o współpracy"
+
+msgid "Open to Junior Data Analyst, Junior Business Analyst, BI Analyst, and Python / Data Engineering opportunities in Wrocław, hybrid, or remote."
+msgstr "Jestem otwarty na stanowiska Junior Data Analyst, Junior Business Analyst, BI Analyst oraz Python / Data Engineering — Wrocław, hybrydowo lub zdalnie."
+
+msgid "Built with Python, Flask & Flask-Babel"
+msgstr "Zbudowane w Pythonie, Flasku i Flask-Babel"

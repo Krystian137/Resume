@@ -1,41 +1,30 @@
-document.addEventListener('DOMContentLoaded', function() {
-    try {
-        initializeScrollListener();
-    } catch (error) {
-        console.error('Error initializing app:', error);
-    }
-});
-
-function initializeScrollListener() {
-    let scrollPos = 0;
-    const mainNav = document.getElementById('mainNav');
-    const headerHeight = mainNav.clientHeight;
-
-    window.addEventListener('scroll', function() {
-        const currentTop = document.body.getBoundingClientRect().top * -1;
-
-        if (currentTop < scrollPos) {
-            if (currentTop > 0 && mainNav.classList.contains('is-fixed')) {
-                console.log('Scrolling up, showing nav');
-                mainNav.classList.add('is-visible');
-            } else {
-                console.log('Scrolling down, hiding nav');
-                mainNav.classList.remove('is-visible', 'is-fixed');
-            }
-        } else {
-            mainNav.classList.remove('is-visible');
-            if (currentTop > headerHeight && !mainNav.classList.contains('is-fixed')) {
-                mainNav.classList.add('is-fixed');
-            }
-        }
-        scrollPos = currentTop;
-    });
-}
-
 document.addEventListener("DOMContentLoaded", function () {
-    AOS.init({
-        once: true,
-        duration: 800,
-        offset: 100
-    });
+    const nav = document.getElementById("mainNav");
+    const progress = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTopBtn");
+
+    function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+        if (nav) {
+            nav.classList.toggle("scrolled", scrollTop > 12);
+        }
+        if (progress) {
+            const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            progress.style.width = `${pct}%`;
+        }
+        if (backToTop) {
+            backToTop.classList.toggle("visible", scrollTop > 360);
+        }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (backToTop) {
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    }
 });
